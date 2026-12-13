@@ -1,11 +1,29 @@
-﻿<!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <title></title>
-</head>
-<body>
-
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff7fa"><title>Admin Sign In | Cake By Dilini</title>
+<style>
+:root{--pink:#d85f8c;--dark:#bd4775;--ink:#29232a;--muted:#817780;--line:#f0dce4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:25px 16px;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#eea6c133,transparent 30%),radial-gradient(circle at 88% 85%,#eea6c133,transparent 28%),#fff9fb}
+.page{width:min(100%,440px)}.brand{text-align:center;margin-bottom:24px}.mark{width:62px;height:62px;margin:0 auto 12px;display:grid;place-items:center;border-radius:21px;color:white;background:linear-gradient(145deg,#e98caf,#c94e7e);box-shadow:0 10px 24px #c94e7e38;font-size:29px}
+.brand h1{margin:0;font:600 29px Georgia,serif}.brand p{margin:7px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.card{background:#ffffffed;border:1px solid var(--line);border-radius:23px;padding:34px;box-shadow:0 20px 60px #53283a17}h2{margin:0;font-size:23px}.intro{margin:8px 0 27px;color:var(--muted);font-size:14px;line-height:1.6}
+.field{margin-bottom:19px}label{display:block;margin-bottom:8px;font-size:13px;font-weight:650}input{width:100%;height:49px;padding:0 14px;border:1px solid var(--line);border-radius:11px;outline:none;background:#fffdfE;color:var(--ink);font:14px Segoe UI,Arial}input:focus{border-color:var(--pink);box-shadow:0 0 0 3px #d85f8c1f}
+.password{position:relative}.password input{padding-right:75px}.show{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--dark);font-weight:650;font-size:12px;cursor:pointer;padding:7px}
+.submit{width:100%;height:50px;margin-top:7px;border:0;border-radius:11px;color:white;background:linear-gradient(100deg,var(--pink),var(--dark));font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 8px 18px #c94e7e33}.notice{display:none;margin-top:16px;padding:11px 13px;border-radius:10px;background:#fff0f5;color:#8f3159;font-size:12px;line-height:1.5}
+.back{display:block;text-align:center;margin-top:22px;color:var(--muted);text-decoration:none;font-size:13px}.back:hover{color:var(--dark)}.foot{text-align:center;margin-top:22px;color:#a49aa1;font-size:11px}
+@media(max-width:480px){.card{padding:27px 22px;border-radius:19px}.brand h1{font-size:26px}}
+</style></head><body><main class="page">
+<header class="brand"><div class="mark" aria-hidden="true">🎂</div><h1>Cake By Dilini</h1><p>Admin Portal</p></header>
+<section class="card" aria-labelledby="login-title"><h2 id="login-title">Welcome back</h2><p class="intro">Sign in to access your website administration panel.</p>
+<form id="adminLogin" autocomplete="on">
+<div class="field"><label for="username">Admin username</label><input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" required></div>
+<div class="field"><label for="password">Password</label><div class="password"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="show" type="button" id="togglePassword">Show</button></div></div>
+<button class="submit" type="submit">Sign In</button><div class="notice" id="notice" role="status"></div></form></section>
+<a class="back" href="/">← Back to Cake By Dilini website</a><p class="foot">© <span id="year"></span> Cake By Dilini. Admin access only.</p>
+</main><script>
+const password=document.getElementById('password'),toggle=document.getElementById('togglePassword'),notice=document.getElementById('notice');
+toggle.addEventListener('click',()=>{const hidden=password.type==='password';password.type=hidden?'text':'password';toggle.textContent=hidden?'Hide':'Show';});
+document.getElementById('adminLogin').addEventListener('submit',e=>{e.preventDefault();notice.style.display='block';notice.textContent='The login page design is ready. Secure sign-in will work after server-side authentication is connected.';});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script></body></html>
